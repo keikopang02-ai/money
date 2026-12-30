@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>森嶼工坊 — 極簡磁吸無線行動電源</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            wood: '#C8A98B',
+            caramel: '#5C3A21',
+            espresso: '#2F1D11',
+            sand: '#EFE7DC',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* 自訂柔和質感與行動裝置最佳化 */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FAF6F0;
+      color: #2F1D11;
+      overflow-x: hidden;
+    }
+    .wood-grain {
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(200, 169, 139, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(92, 58, 33, 0.12), transparent 50%);
+    }
+    .card-shadow {
+      box-shadow: 0 10px 30px -12px rgba(47, 29, 17, 0.12);
+    }
+  </style>
+</head>
+<body class="wood-grain min-h-screen flex flex-col">
+
+  <!-- 頂部快速導覽列（手機友善） -->
+  <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur border-b border-wood/30">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <a href="#sec-header" class="font-bold text-caramel tracking-wide text-base sm:text-lg truncate" data-bind="brand">
+        森嶼工坊
+      </a>
+      <nav class="hidden sm:flex items-center gap-4 text-sm text-caramel/85">
+        <a href="#sec-intro" class="hover:text-espresso transition">介紹</a>
+        <a href="#sec-features" class="hover:text-espresso transition">特點</a>
+        <a href="#sec-price" class="hover:text-espresso transition">價錢</a>
+        <a href="#sec-media" class="hover:text-espresso transition">媒體</a>
+      </nav>
+      <button
+        id="toggle-editor-btn"
+        type="button"
+        class="rounded-xl bg-caramel text-cream text-xs sm:text-sm font-medium px-3.5 py-2 hover:bg-espresso active:scale-[0.99] transition shrink-0"
+        aria-expanded="false"
+        aria-controls="editor-panel"
+      >
+        編輯課業資料
+      </button>
+    </div>
+  </header>
+
+  <!-- 可摺疊：課業資料編輯面板 -->
+  <section id="editor-panel" class="hidden bg-sand border-b border-wood/40">
+    <div class="max-w-3xl mx-auto px-4 py-5">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h2 class="text-sm font-bold text-caramel">課業資料快速編輯面板</h2>
+          <p class="text-xs text-caramel/75">修改後會即時更新網頁內容，方便課堂展示與截圖。</p>
+        </div>
+        <button id="reset-editor-btn" type="button" class="text-xs rounded-lg border border-caramel/40 px-3 py-1.5 text-caramel hover:bg-cream transition">
+          還原預設
+        </button>
+      </div>
+      <form id="editor-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <div>
+          <label class="block text-xs font-medium text-caramel mb-1" for="inp-brand">品牌名稱</label>
+          <input id="inp-brand" type="text" class="w-full rounded-xl border border-wood/60 bg-cream px-3 py-2 focus:outline-none focus:ring-2 focus:ring-caramel" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-caramel mb-1" for="inp-slogan">宣傳標語</label>
+          <input id="inp-slogan" type="text" class="w-full rounded-xl border border-wood/60 bg-cream px-3 py-2 focus:outline-none focus:ring-2 focus:ring-caramel" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-medium text-caramel mb-1" for="inp-product">產品名稱及簡介</label>
+          <textarea id="inp-product" rows="2" class="w-full rounded-xl border border-wood/60 bg-cream px-3 py-2 focus:outline-none focus:ring-2 focus:ring-caramel"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-caramel mb-1" for="inp-audience">主要銷售對象</label>
+          <input id="inp-audience" type="text" class="w-full rounded-xl border border-wood/60 bg-cream px-3 py-2 focus:outline-none focus:ring-2 focus:ring-caramel" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-caramel mb-1" for="inp-price">價錢</label>
+          <input id="inp-price" type="text" class="w-full rounded-xl border border-wood/60 bg-cream px-3 py-2 focus:outline-none focus:ring-2 focus:ring-caramel" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-caramel mb-1" for="inp-f1">產品特點一</label>
+          <input id="inp-f1" type="text" class="w-full rounded-xl border border-wood/60 bg-cream px-3 py-2 focus:outline-none focus:ring-2 focus:ring-caramel" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-caramel mb-1" for="inp-f2">產品特點二</label>
+          <input id="inp-f2" type="text" class="w-full rounded-xl border border-wood/60 bg-cream px-3 py-2 focus:outline-none focus:ring-2 focus:ring-caramel" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-caramel mb-1" for="inp-f3">產品特點三</label>
+          <input id="inp-f3" type="text" class="w-full rounded-xl border border-wood/60 bg-cream px-3 py-2 focus:outline-none focus:ring-2 focus:ring-caramel" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-medium text-caramel mb-1" for="inp-img-url">宣傳圖網址（可一鍵替換）</label>
+          <div class="flex gap-2">
+            <input id="inp-img-url" type="url" placeholder="https://... 或留空使用內建暖木攝影圖" class="flex-1 min-w-0 rounded-xl border border-wood/60 bg-cream px-3 py-2 focus:outline-none focus:ring-2 focus:ring-caramel" />
+            <button id="apply-img-url-btn" type="button" class="rounded-xl bg-caramel text-cream text-xs font-medium px-3.5 py-2 hover:bg-espresso transition shrink-0">
+              套用圖片
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 主內容 -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-8 sm:py-12 space-y-8">
+
+    <!-- 1. 頁首：品牌名稱與一句宣傳標語 -->
+    <section id="sec-header" class="rounded-3xl bg-gradient-to-br from-caramel via-[#6E472B] to-espresso text-cream p-7 sm:p-10 card-shadow">
+      <div class="inline-flex items-center gap-2 rounded-full bg-cream/15 px-3.5 py-1 text-xs tracking-wider mb-4">
+        <span>01</span>
+        <span>課業模擬品牌展示</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-3" data-bind="brand">森嶼工坊</h1>
+      <p class="text-base sm:text-xl text-cream/90 leading-relaxed max-w-xl" data-bind="slogan">
+        把溫潤手感放進口袋，讓每一次移動都穩穩滿電。
+      </p>
+    </section>
+
+    <!-- 2. 產品介紹與主要銷售對象 -->
+    <section id="sec-intro" class="rounded-3xl bg-white/80 border border-wood/30 p-6 sm:p-8 card-shadow">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span class="text-xs font-bold uppercase tracking-widest text-wood">02 · 產品介紹</span>
+      </div>
+      <h2 class="text-2xl font-bold text-caramel mb-3">極簡磁吸無線行動電源</h2>
+      <p class="text-espresso/85 leading-relaxed text-base mb-5" data-bind="product">
+        專為日常隨身攜帶打造的極簡磁吸無線行動電源，結合霧面暖木色調與俐落邊角，一貼即充、免去纏繞線材的煩惱。
+      </p>
+      <div class="rounded-2xl bg-sand p-4 border border-wood/30 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+        <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-caramel text-cream w-fit">主要銷售對象</span>
+        <span class="text-sm sm:text-base font-medium text-espresso" data-bind="audience">通勤族與創作者</span>
+      </div>
+    </section>
+
+    <!-- 3. 產品特點 -->
+    <section id="sec-features" class="rounded-3xl bg-white/80 border border-wood/30 p-6 sm:p-8 card-shadow">
+      <span class="text-xs font-bold uppercase tracking-widest text-wood">03 · 產品特點</span>
+      <h2 class="text-2xl font-bold text-caramel mt-1 mb-5">核心亮點</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <article class="rounded-2xl bg-cream border border-wood/30 p-5 flex flex-col">
+          <div class="aspect-[16/10] w-full rounded-xl overflow-hidden mb-3 border border-wood/25 bg-sand">
+            <img
+              id="feat-img-1"
+              src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=800&q=80"
+              alt="10000mAh 超薄機身示意圖"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="w-8 h-8 rounded-xl bg-caramel text-cream font-bold flex items-center justify-center mb-2 text-xs">1</div>
+          <h3 class="font-bold text-espresso text-base mb-1" data-bind="f1">10000mAh 超薄機身</h3>
+          <p class="text-xs text-espresso/70 leading-relaxed">兼顧大容量與輕薄手感，放進小包或口袋也不厚重。</p>
+        </article>
+        <article class="rounded-2xl bg-cream border border-wood/30 p-5 flex flex-col">
+          <div class="aspect-[16/10] w-full rounded-xl overflow-hidden mb-3 border border-wood/25 bg-sand">
+            <img
+              id="feat-img-2"
+              src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=800&q=80"
+              alt="15W 磁吸快充示意圖"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="w-8 h-8 rounded-xl bg-caramel text-cream font-bold flex items-center justify-center mb-2 text-xs">2</div>
+          <h3 class="font-bold text-espresso text-base mb-1" data-bind="f2">15W 磁吸快充</h3>
+          <p class="text-xs text-espresso/70 leading-relaxed">精準對位吸附，旅途與拍攝空檔迅速回血。</p>
+        </article>
+        <article class="rounded-2xl bg-cream border border-wood/30 p-5 flex flex-col">
+          <div class="aspect-[16/10] w-full rounded-xl overflow-hidden mb-3 border border-wood/25 bg-sand">
+            <img
+              id="feat-img-3"
+              src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80"
+              alt="溫控安全晶片示意圖"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="w-8 h-8 rounded-xl bg-caramel text-cream font-bold flex items-center justify-center mb-2 text-xs">3</div>
+          <h3 class="font-bold text-espresso text-base mb-1" data-bind="f3">溫控安全晶片</h3>
+          <p class="text-xs text-espresso/70 leading-relaxed">即時監測充電溫度與電流，守護裝置與電池壽命。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. 價錢 -->
+    <section id="sec-price" class="rounded-3xl bg-sand border border-wood/40 p-6 sm:p-8 card-shadow flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-caramel/75">04 · 建議售價</span>
+        <h2 class="text-2xl font-bold text-caramel mt-1">方案價格</h2>
+        <p class="text-xs text-espresso/70 mt-1">含磁吸行動電源本體與 Type-C 充電線（課業模擬標價）</p>
+      </div>
+      <div class="text-left sm:text-right">
+        <div class="text-3xl sm:text-4xl font-bold text-espresso tracking-tight" data-bind="price">HK$299</div>
+        <span class="inline-block mt-2 text-xs rounded-full bg-caramel/10 text-caramel px-3 py-1">免運費模擬方案</span>
+      </div>
+    </section>
+
+    <!-- 5 & 6. 宣傳圖位置 + 短片位置 -->
+    <section id="sec-media" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- 5. 宣傳圖位置 -->
+      <article class="rounded-3xl bg-white/80 border border-wood/30 p-5 sm:p-6 card-shadow flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-widest text-wood">05 · 宣傳圖位置</span>
+          <label for="img-upload" class="cursor-pointer text-xs font-medium rounded-lg bg-sand border border-wood/40 px-2.5 py-1.5 text-caramel hover:bg-wood/20 transition">
+            替換圖片
+          </label>
+          <input id="img-upload" type="file" accept="image/*" class="hidden" />
+        </div>
+
+        <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-sand border border-wood/30 flex items-center justify-center">
+          <img
+            id="promo-img"
+            src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=1000&q=80"
+            alt="森嶼工坊極簡磁吸無線行動電源宣傳圖"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <p id="img-status" class="text-xs text-espresso/65 mt-3">已載入暖木風格宣傳圖；可於編輯面板貼上網址或點擊「替換圖片」上傳。</p>
+      </article>
+
+      <!-- 6. 短片位置 -->
+      <article class="rounded-3xl bg-white/80 border border-wood/30 p-5 sm:p-6 card-shadow flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-widest text-wood">06 · 短片位置</span>
+          <label for="video-upload" class="cursor-pointer text-xs font-medium rounded-lg bg-sand border border-wood/40 px-2.5 py-1.5 text-caramel hover:bg-wood/20 transition">
+            上傳短片
+          </label>
+          <input id="video-upload" type="file" accept="video/*" class="hidden" />
+        </div>
+
+        <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-espresso text-cream border border-wood/30 flex flex-col items-center justify-center p-4">
+          <video id="promo-video" controls class="hidden w-full h-full object-cover rounded-xl"></video>
+          <div id="video-placeholder" class="text-center space-y-2">
+            <div class="w-12 h-12 mx-auto rounded-full bg-cream/15 flex items-center justify-center text-lg">▶</div>
+            <p class="text-sm font-medium">產品開箱／使用短片佔位</p>
+            <p class="text-xs text-cream/70">支援 MP4/WebM 檔案預覽或貼上影片連結</p>
+          </div>
+        </div>
+
+        <div class="mt-3 flex gap-2">
+          <input
+            id="video-url-input"
+            type="url"
+            placeholder="貼上 .mp4 連結或 YouTube 網址..."
+            class="flex-1 min-w-0 rounded-xl border border-wood/50 bg-cream px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-caramel"
+          />
+          <button
+            id="video-url-btn"
+            type="button"
+            class="rounded-xl bg-caramel text-cream text-xs font-medium px-3 py-2 hover:bg-espresso transition shrink-0"
+          >
+            套用
+          </button>
+        </div>
+        <div id="video-embed-wrap" class="hidden mt-3 aspect-video rounded-xl overflow-hidden border border-wood/30">
+          <iframe id="video-iframe" class="w-full h-full" allowfullscreen title="短片預覽"></iframe>
+        </div>
+        <p id="video-status" class="text-xs text-espresso/65 mt-2">目前顯示短片佔位。</p>
+      </article>
+
+    </section>
+
+  </main>
+
+  <!-- 7. 頁尾：必須清楚列明課業模擬聲明 -->
+  <footer class="border-t border-wood/40 bg-sand mt-10">
+    <div class="max-w-3xl mx-auto px-4 py-6 text-center space-y-2">
+      <p class="text-sm sm:text-base font-bold text-caramel">
+        此網頁屬課業模擬，而非真實產品
+      </p>
+      <p class="text-xs text-espresso/70">
+        <span data-bind="brand">森嶼工坊</span> · 單頁產品展示模板（HTML + CSS 單檔）
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * 課業資料狀態與雙向同步邏輯
+     * 負責初始化預設資料、摺疊編輯面板、即時更新綁定欄位與還原預設值。
+     */
+    (function initWorkshopPage() {
+      const FALLBACK_HERO_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FAF6F0"/>
+              <stop offset="55%" stop-color="#E5D3BE"/>
+              <stop offset="100%" stop-color="#C8A98B"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#bg)"/>
+          <rect x="210" y="135" width="380" height="330" rx="38" fill="#5C3A21" opacity="0.14"/>
+          <rect x="230" y="120" width="340" height="330" rx="34" fill="#FAF6F0" stroke="#5C3A21" stroke-width="4"/>
+          <circle cx="400" cy="275" r="78" fill="none" stroke="#C8A98B" stroke-width="10" stroke-dasharray="18 10"/>
+          <circle cx="400" cy="275" r="34" fill="#5C3A21"/>
+          <text x="400" y="405" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="700" fill="#2F1D11">森嶼工坊 · 磁吸行動電源</text>
+        </svg>
+      `);
+
+      const FALLBACK_FEAT_SVGS = [1, 2, 3].map((n) => 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+          <rect width="640" height="400" fill="#EFE7DC"/>
+          <rect x="90" y="75" width="460" height="250" rx="28" fill="#C8A98B" opacity="0.55"/>
+          <text x="320" y="215" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="700" fill="#5C3A21">特點 ${n} 示意圖</text>
+        </svg>
+      `));
+
+      const DEFAULT_DATA = {
+        brand: '森嶼工坊',
+        slogan: '把溫潤手感放進口袋，讓每一次移動都穩穩滿電。',
+        product: '專為日常隨身攜帶打造的極簡磁吸無線行動電源，結合霧面暖木色調與俐落邊角，一貼即充、免去纏繞線材的煩惱。',
+        audience: '通勤族與創作者',
+        f1: '10000mAh 超薄機身',
+        f2: '15W 磁吸快充',
+        f3: '溫控安全晶片',
+        price: 'HK$299',
+        imgUrl: 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=1000&q=80',
+      };
+
+      const fields = {
+        brand: document.getElementById('inp-brand'),
+        slogan: document.getElementById('inp-slogan'),
+        product: document.getElementById('inp-product'),
+        audience: document.getElementById('inp-audience'),
+        f1: document.getElementById('inp-f1'),
+        f2: document.getElementById('inp-f2'),
+        f3: document.getElementById('inp-f3'),
+        price: document.getElementById('inp-price'),
+        imgUrl: document.getElementById('inp-img-url'),
+      };
+
+      const promoImg = document.getElementById('promo-img');
+      const imgStatus = document.getElementById('img-status');
+      let lastImgUrl = null;
+
+      function attachImageFallback(imgEl, fallbackSrc, onFallbackText) {
+        imgEl.addEventListener('error', () => {
+          if (imgEl.dataset.fallbackApplied === '1') return;
+          imgEl.dataset.fallbackApplied = '1';
+          imgEl.src = fallbackSrc;
+          if (onFallbackText && imgEl === promoImg) {
+            imgStatus.textContent = onFallbackText;
+          }
+        });
+      }
+
+      attachImageFallback(promoImg, FALLBACK_HERO_SVG, '外部圖床未能載入，已自動切換為內建暖木 SVG 備援圖。');
+      [1, 2, 3].forEach((idx) => {
+        const el = document.getElementById(`feat-img-${idx}`);
+        if (el) attachImageFallback(el, FALLBACK_FEAT_SVGS[idx - 1]);
+      });
+
+      function applyData(data) {
+        try {
+          Object.keys(DEFAULT_DATA).forEach((key) => {
+            if (key === 'imgUrl') return;
+            const val = data[key] ?? DEFAULT_DATA[key];
+            if (fields[key]) fields[key].value = val;
+            document.querySelectorAll(`[data-bind="${key}"]`).forEach((el) => {
+              el.textContent = val;
+            });
+          });
+          if (fields.imgUrl) fields.imgUrl.value = data.imgUrl ?? DEFAULT_DATA.imgUrl;
+          document.title = `${data.brand || DEFAULT_DATA.brand} — 單頁產品網頁`;
+        } catch (err) {
+          console.error('更新資料時發生錯誤：', err);
+        }
+      }
+
+      function setPromoImageSrc(src, statusText) {
+        if (lastImgUrl && !src.startsWith('blob:')) {
+          URL.revokeObjectURL(lastImgUrl);
+          lastImgUrl = null;
+        }
+        promoImg.dataset.fallbackApplied = '0';
+        promoImg.src = src;
+        if (statusText) imgStatus.textContent = statusText;
+      }
+
+      // 初始化預設資料
+      applyData(DEFAULT_DATA);
+
+      // 即時監聽表單輸入
+      Object.keys(fields).forEach((key) => {
+        if (key === 'imgUrl' || !fields[key]) return;
+        fields[key].addEventListener('input', () => {
+          const current = { imgUrl: fields.imgUrl ? fields.imgUrl.value : DEFAULT_DATA.imgUrl };
+          Object.keys(DEFAULT_DATA).forEach((k) => {
+            if (k !== 'imgUrl') current[k] = fields[k] ? fields[k].value : DEFAULT_DATA[k];
+          });
+          applyData(current);
+        });
+      });
+
+      // 編輯面板一鍵替換圖片網址
+      document.getElementById('apply-img-url-btn').addEventListener('click', () => {
+        const url = (fields.imgUrl.value || '').trim();
+        if (!url) {
+          setPromoImageSrc(FALLBACK_HERO_SVG, '已切換為內建暖木 SVG 備援圖。');
+          return;
+        }
+        setPromoImageSrc(url, '已套用自訂圖片網址。');
+      });
+
+      // 摺疊編輯面板
+      const toggleBtn = document.getElementById('toggle-editor-btn');
+      const editorPanel = document.getElementById('editor-panel');
+      toggleBtn.addEventListener('click', () => {
+        const isHidden = editorPanel.classList.toggle('hidden');
+        toggleBtn.setAttribute('aria-expanded', String(!isHidden));
+        toggleBtn.textContent = isHidden ? '編輯課業資料' : '收合面板';
+      });
+
+      // 還原預設
+      document.getElementById('reset-editor-btn').addEventListener('click', () => {
+        applyData(DEFAULT_DATA);
+        setPromoImageSrc(DEFAULT_DATA.imgUrl, '已還原預設暖木宣傳圖。');
+      });
+
+      // 5. 宣傳圖上傳預覽
+      const imgUpload = document.getElementById('img-upload');
+
+      imgUpload.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          if (lastImgUrl) URL.revokeObjectURL(lastImgUrl);
+          lastImgUrl = URL.createObjectURL(file);
+          if (fields.imgUrl) fields.imgUrl.value = '';
+          setPromoImageSrc(lastImgUrl, `已載入本機圖片：${file.name}`);
+        } catch (err) {
+          imgStatus.textContent = '無法預覽此圖片檔案。';
+        }
+      });
+
+      // 6. 短片上傳與連結預覽
+      const videoUpload = document.getElementById('video-upload');
+      const promoVideo = document.getElementById('promo-video');
+      const videoPlaceholder = document.getElementById('video-placeholder');
+      const videoUrlInput = document.getElementById('video-url-input');
+      const videoUrlBtn = document.getElementById('video-url-btn');
+      const videoEmbedWrap = document.getElementById('video-embed-wrap');
+      const videoIframe = document.getElementById('video-iframe');
+      const videoStatus = document.getElementById('video-status');
+      let lastVideoUrl = null;
+
+      videoUpload.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          if (lastVideoUrl) URL.revokeObjectURL(lastVideoUrl);
+          lastVideoUrl = URL.createObjectURL(file);
+          videoEmbedWrap.classList.add('hidden');
+          videoPlaceholder.classList.add('hidden');
+          promoVideo.src = lastVideoUrl;
+          promoVideo.classList.remove('hidden');
+          promoVideo.load();
+          videoStatus.textContent = `已載入短片：${file.name}`;
+        } catch (err) {
+          videoStatus.textContent = '無法預覽此影片檔案。';
+        }
+      });
+
+      function extractYouTubeId(url) {
+        const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([A-Za-z0-9_-]{6,})/);
+        return match ? match[1] : null;
+      }
+
+      videoUrlBtn.addEventListener('click', () => {
+        const raw = videoUrlInput.value.trim();
+        if (!raw) {
+          videoStatus.textContent = '請先輸入有效的影片連結。';
+          return;
+        }
+        try {
+          const ytId = extractYouTubeId(raw);
+          if (ytId) {
+            promoVideo.classList.add('hidden');
+            videoPlaceholder.classList.add('hidden');
+            videoIframe.src = `https://www.youtube.com/embed/${ytId}`;
+            videoEmbedWrap.classList.remove('hidden');
+            videoStatus.textContent = '已套用 YouTube 短片預覽。';
+            return;
+          }
+          videoEmbedWrap.classList.add('hidden');
+          videoPlaceholder.classList.add('hidden');
+          promoVideo.src = raw;
+          promoVideo.classList.remove('hidden');
+          promoVideo.load();
+          videoStatus.textContent = '已套用影片連結預覽。';
+        } catch (err) {
+          videoStatus.textContent = '連結格式不支援或無法載入。';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
